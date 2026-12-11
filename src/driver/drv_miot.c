@@ -955,7 +955,14 @@ static commandResult_t MIoT_Command(const void *context, const char *cmd, const 
 	return CMD_RES_BAD_ARGUMENT;
 }
 
+// startDriver MIoT [TXPin RXPin]
 void MIoT_Init(void) {
+	int txPin = -1, rxPin = -1;
+	// A start without a command leaves another command's arguments in the tokenizer.
+	if (Tokenizer_GetArgsCount() == 3 && !wal_stricmp(Tokenizer_GetArg(0), "MIoT")) {
+		txPin = Tokenizer_GetArgInteger(1);
+		rxPin = Tokenizer_GetArgInteger(2);
+	}
 	// Keep the mutex across restarts: an older producer may still be waiting.
 	if (!queueMutex)
 		queueMutex = xSemaphoreCreateMutex();
@@ -983,7 +990,7 @@ void MIoT_Init(void) {
 	MIoT_ResetSession();
 	UART_InitReceiveRingBuffer(2048);
 	uartPort = UART_GetSelectedPortIndex();
-	uartGeneration = UART_InitUART(115200, 0, false);
+	uartGeneration = UART_InitUARTPins(115200, 0, false, txPin, rxPin);
 	xSemaphoreTake(queueMutex, (portTickType)-1);
 	running = queueAccepting = true;
 	xSemaphoreGive(queueMutex);

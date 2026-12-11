@@ -6,6 +6,14 @@ correct UART with the existing UART configuration flag before starting the drive
 the board's wiring determines the pins. The driver is enabled for BL602 and the
 host simulator.
 
+BL602 defaults to TX 16 and RX 7 on the primary UART, or TX 4 and RX 3 on the
+secondary. If the board uses others, pass their GPIO numbers when starting the
+driver. The two must not be a multiple of eight apart:
+
+```text
+startDriver MIoT [TXPin RXPin]
+```
+
 ## Configuration
 
 Start the driver, then configure each property with:
