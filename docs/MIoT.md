@@ -28,11 +28,12 @@ require bounds zero and one. Property identifiers and channels must be unique.
 Mappings are recreated by the startup script after reboot.
 
 The [Xiaomi tower fan p45 preset](autoexecs/Xiaomi-Smart-Tower-Fan-2-p45.bat)
-maps the fan controls and enables Home Assistant discovery. Copy its contents
-into the device's LittleFS `autoexec.bat` after selecting the correct UART. This
-is OpenBeken's startup command format. The controls have been exercised through
-Home Assistant against the stock MCU image; the board's UART assignment and
-physical behavior still require verification.
+selects the secondary UART on GPIO21 and GPIO20, maps the fan controls, and
+enables Home Assistant discovery. Copy its contents into the device's LittleFS
+`autoexec.bat`; this is OpenBeken's startup command format. The pins come from a
+passive capture of the board, and the controls have been exercised through Home
+Assistant against the stock MCU image. Physical behavior still requires
+verification.
 
 Use channel commands or `miotSet SIID PIID Value` to request a write. `miotSet`
 requires literal `true` or `false` for a boolean; channel writes use zero or one.

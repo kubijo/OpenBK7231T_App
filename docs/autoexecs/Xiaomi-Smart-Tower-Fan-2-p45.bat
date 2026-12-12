@@ -1,7 +1,8 @@
 // Xiaomi Smart Tower Fan 2 (xiaomi.fan.p45), verified against its stock MCU image.
-// Configure the UART selection for your board before starting the driver.
-// Physical UART pins and electrical behavior still require board verification.
-startDriver MIoT
+// The MCU is wired to module GPIO21 (TX) and GPIO20 (RX), observed in a passive capture.
+// Flag 26 selects the secondary UART, leaving the SDK console on GPIO16 and GPIO7 alone.
+SetFlag 26 1
+startDriver MIoT 21 20
 miotMap 2 1 1 bool 0 1 1
 miotMap 2 5 2 int 1 100 1
 miotMap 2 6 3 bool 0 1 1
